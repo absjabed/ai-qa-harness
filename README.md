@@ -82,7 +82,7 @@ application stays in your copy. That is the line that keeps this template reusab
 | [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md) | Branches, the story start protocol, commits, when a story merges — the agents run git, you answer |
 | [docs/qa-harness-intro.html](docs/qa-harness-intro.html) | Three slides for introducing the harness to a QA team: how they test today, how they will with it |
 | [docs/qa-harness-walkthrough.html](docs/qa-harness-walkthrough.html) | One example cycle, step by step: setup, one ticket, regression and closure — what you run, what each agent asks, what comes out |
-| [docs/harness-docs/ai-qa-harness.md](docs/harness-docs/ai-qa-harness.md) | Developer guide: how the agent system works — architecture, agent pattern, each workflow, guardrails, harness improvement — with editable draw.io diagrams |
+| [docs/harness-docs/ai-qa-harness.md](docs/harness-docs/ai-qa-harness.md) | Developer guide: how the agent system works — architecture, agent pattern, the testing lifecycle, each workflow, the results record and cycle report, guardrails, harness improvement — with editable draw.io diagrams |
 | [docs/how-it-works.html](docs/how-it-works.html) | The developer guide as a browsable page, generated from the Markdown by `docs/harness-docs/build-html.py` — do not edit by hand |
 | [examples/fleetkeep/README.md](examples/fleetkeep/README.md) | A practice app to learn the harness on before a real project — `npm run export -- <dir> --example fleetkeep` — and one ticket's whole cycle, worked |
 | [context/README.md](context/README.md) | What project knowledge goes in `context/`, and in what shape |
@@ -162,7 +162,7 @@ agents/                          the nine agent definitions - canonical, vendor-
 .claude/
   commands/                      thin Claude Code wrappers - one line each, no instructions
   agents/                        the reviewer as a sub-agent, so other agents start it in a fresh context
-  settings.json                  guard rails: no .env reads, no DB writes, ask before tracker writes
+  settings.json                  guard rails: no .env reads, no DB writes, ask before Jira writes
 TEST-AUTHORING-INVARIANTS.md     I1-I8, the single source of truth
 HARNESS-CHANGES.md               every change a QA repo makes to its own harness, and why
 context/
@@ -184,7 +184,7 @@ data/
 lib/
   BaseTest.ts                    the Page Factory - one fixture per page object, plus `cleanup`
   globalSetup.ts                 entry-criteria check before every run; optional seeding
-  cycleReporter.ts               writes the cycle report as each run ends
+  cycleReporter.ts               records each run's results, then writes the cycle report
   api/ApiClient.ts               optional API client
 pages/
   BasePage.ts                    shared navigation, waiting, table-reading, DB comparison
@@ -245,6 +245,7 @@ npm test                      # everything
 npm run regression            # a client release: pick its tickets or epics, run, report
 npm run test:regression       # every test tagged @Regression
 npm run story -- status       # where each story is, and whether it may merge
+npm run env -- get <KEY>      # a non-secret setting from .env (env -- now: the current time)
 npm run test:headed
 npm run test:ui
 npm run test:api              # the api project only

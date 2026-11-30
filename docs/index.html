@@ -576,6 +576,8 @@ td code { white-space: nowrap; }
     <option value="#workflows">Workflows</option>
     <option value="#troubleshooting">Troubleshooting</option>
     <option value="#commands">Commands</option>
+    <option value="how-it-works.html">Developer guide (diagrams) ↗</option>
+    <option value="qa-harness-walkthrough.html">Cycle walkthrough ↗</option>
   </select>
   <button class="theme-btn" id="theme-btn-mobile" style="width:auto;margin:0" type="button">THEME</button>
 </div>
@@ -609,6 +611,10 @@ td code { white-space: nowrap; }
       <a href="#workflows"><span class="ord">·</span> Workflows</a>
       <a href="#troubleshooting"><span class="ord">·</span> Troubleshooting</a>
       <a href="#commands"><span class="ord">·</span> Commands</a>
+
+      <div class="nav-group">Deeper</div>
+      <a href="how-it-works.html"><span class="ord">↗</span> Developer guide</a>
+      <a href="qa-harness-walkthrough.html"><span class="ord">↗</span> Cycle walkthrough</a>
     </nav>
 
     <button class="theme-btn" id="theme-btn" type="button">◐ THEME</button>
@@ -630,6 +636,8 @@ td code { white-space: nowrap; }
       throughout. People stay in control: agents stop at checkpoints, every defect is confirmed by a person, and
       every generated test is independently reviewed against its plan.
       <a href="#built-on">What it is built on</a>.</p>
+      <p>How the agent system fits together, with a diagram for each part: the
+      <a href="how-it-works.html">developer guide</a>.</p>
       <p class="meta-line">Setup ≈ 1 hour · Node 18+ · Playwright Test MCP required · database MCP optional but recommended · Jira MCP optional</p>
 
       <h3>The pipeline</h3>
@@ -3150,7 +3158,7 @@ npx playwright test --project=api                                 # API only</co
   });
 
   // --- scroll spy on the rail ---
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   var sections = links
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
@@ -3183,6 +3191,7 @@ npx playwright test --project=api                                 # API only</co
   var mobileNav = document.getElementById('mobile-nav');
   if (mobileNav) {
     mobileNav.addEventListener('change', function () {
+      if (mobileNav.value.charAt(0) !== '#') { location.href = mobileNav.value; return; }
       var target = document.querySelector(mobileNav.value);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });

@@ -32,20 +32,17 @@ npm run docs
 
 Or open `docs/index.html` in a browser yourself.
 
-> **Don't click it in GitHub's web UI.** GitHub serves `.html` as source, so you'll get 88 KB of markup
-> rather than the page.
+> **Online.** When the repository has GitHub Pages turned on (Settings → Pages, branch `main`, folder
+> `/docs`), the handbook is the site's front page, and the **Website** link in the repository's About panel,
+> if it is set, opens it. The developer guide is `how-it-works.html` on the same site. On the site, links to other files in
+> the repository open them on GitHub.
 >
-> **There is deliberately no hosted URL**, and GitHub Pages is not the answer. Two independent reasons,
-> both checked rather than assumed:
+> **Don't open the `.html` files in GitHub's file view.** GitHub shows them as source, not as a page.
 >
-> 1. Pages on a **private** repo needs a paid plan. On Free the API refuses outright —
->    `Your current plan does not support GitHub Pages for this repository` (HTTP 422).
-> 2. More importantly, **Pages does not inherit repository privacy**. On Pro or Team the repo stays
->    private but the published site is readable by anyone with the URL. Access-controlled Pages is an
->    Enterprise Cloud feature. "Private repo" and "private docs" are not the same thing.
->
-> So the handbook stays a local file. If you ever do want a shared URL, use an internal host rather than
-> Pages — unless publishing this publicly is a deliberate decision.
+> **Before turning Pages on in a project's copy:** Pages does not inherit repository privacy. On a private
+> repository it needs a paid plan, and the site is still readable by anyone with the URL unless you have
+> Enterprise Cloud's access-controlled Pages. A project's copy holds its application's names and rules, so
+> keep its docs local or on an internal host unless publishing them is a deliberate decision.
 
 ## Using this template
 
@@ -75,7 +72,7 @@ application stays in your copy. That is the line that keeps this template reusab
 
 | Doc | For |
 |---|---|
-| **[docs/index.html](docs/index.html)** | **The handbook** — everything in one navigable page. Open from a local clone, not GitHub's web UI (see above). |
+| **[docs/index.html](docs/index.html)** | **The handbook** — everything in one navigable page. Open it from a clone, or on the repository's Pages site when Pages is on (see above). |
 | **[docs/NEW-QA-REPO.md](docs/NEW-QA-REPO.md)** | **Starting a project's QA repo** — the files copied into it, the minimum to configure, and the checklist before the context-builder |
 | [SETUP.md](SETUP.md) | The ten setup steps, with the reasoning behind each |
 | [docs/COMPONENTS.md](docs/COMPONENTS.md) | Every file: purpose, usage, extension points, failure modes |

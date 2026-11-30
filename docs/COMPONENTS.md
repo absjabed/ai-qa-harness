@@ -337,9 +337,10 @@ commit as `<sha>-dirty`.
 
 **What** `npm run docs`. Opens the handbook in the default browser, cross-platform.
 
-**Why a script rather than a URL** The handbook is a local file by decision, not omission: GitHub Pages
-does not inherit repository privacy, so publishing it would make the docs public even with the repo
-private. The template's README records the full reasoning.
+**Why a script** The handbook works from a clone with no server, so a project whose docs must stay private
+needs nothing else. GitHub Pages can also serve `docs/`, but it does not inherit repository privacy: turn it on
+only when publishing the docs is a deliberate decision. On a Pages site, the pages point links to other repo
+files at GitHub themselves. The README has the details.
 
 ---
 

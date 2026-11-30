@@ -46,6 +46,41 @@ blockquote.note { margin-left: 0; margin-right: 0; }
 @media (max-width: 860px) { h2[id], h3[id], h4[id], h5[id], h6[id] { scroll-margin-top: 72px; } }
 """
 
+# Kept identical to the copy at the end of docs/index.html.
+PAGES_LINKS = r"""
+/* On GitHub Pages (a *.github.io host) the published site is only docs/, so a link to any other file in the
+   repository, or to Markdown, would 404 or show raw text there. Point those links at the file on GitHub
+   instead. The owner and repository come from this page's own address, so nothing is hardcoded; opened
+   from a clone, every link stays as written. */
+(function () {
+  var host = location.hostname;
+  if (!/\.github\.io$/i.test(host)) return;
+  var owner = host.split('.')[0];
+  var parts = location.pathname.split('/').filter(Boolean);
+  var project = parts.length > 1 || (parts.length === 1 && parts[0].indexOf('.') === -1);
+  var repo = project ? parts[0] : host;
+  var siteRoot = project ? '/' + repo + '/' : '/';
+  var asset = /\.(html?|png|jpe?g|gif|svg|css|js|ico|woff2?)$/i;
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (!href || /^(#|[a-z][a-z0-9+.-]*:)/i.test(href)) return;
+    var url = new URL(href, location.href);
+    var path = decodeURIComponent(url.pathname);
+    var rel;
+    if (path.indexOf(siteRoot) === 0) {
+      rel = path.slice(siteRoot.length);
+      if (asset.test(rel)) return;
+      rel = 'docs/' + rel;
+    } else {
+      rel = path.replace(/^\/+/, '');
+    }
+    var dir = /\/$/.test(rel) || rel === 'docs/';
+    a.setAttribute('href', 'https://github.com/' + owner + '/' + repo + '/' + (dir ? 'tree' : 'blob') +
+      '/HEAD/' + rel.replace(/\/+$/, '') + url.hash);
+  });
+})();
+"""
+
 SCRIPT = """
 (function () {
   'use strict';
@@ -527,6 +562,7 @@ def page(title, lede, nav, intro_and_body, style, fonts):
 </div>
 
 <script>{SCRIPT}</script>
+<script>{PAGES_LINKS}</script>
 
 </body>
 </html>
